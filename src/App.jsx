@@ -7,13 +7,13 @@ import {
   Pagination,
   Modal,
 } from "@mohansai850/react-components";
-import React, { useRef } from "react";
+import React, { useState } from "react";
 
 function App() {
-  const ref = useRef();
+  const [isOpen, setIsOpen] = useState(false);
   return (
     <>
-      <Modal ref={ref}>
+      <Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
         <h1>Something wrong</h1>
         <p>Please try again later</p>
       </Modal>
@@ -22,7 +22,7 @@ function App() {
         <Accordion />
         <Table />
         <Pagination totalRecords={150} limit={15} />
-        <Button type="button" onClick={() => ref.current.open()}>
+        <Button type="button" onClick={() => setIsOpen(true)}>
           Show Modal
         </Button>
       </div>
